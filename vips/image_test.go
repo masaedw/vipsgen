@@ -2145,6 +2145,15 @@ func TestImage_GenericMetadata(t *testing.T) {
 	doubleValue, err := img.GetDouble("test-double")
 	assert.InDelta(t, 3.14159, doubleValue, 0.00001, "Double metadata should match")
 	assert.True(t, img.HasField("test-double"))
+
+	// Test array int metadata
+	assert.False(t, img.HasField("test-array-int"))
+	img.SetArrayInt("test-array-int", []int{1, 1, 2, 3, 5, 8, 13})
+	assert.NoError(t, err)
+	arrayValue, err := img.GetArrayInt("test-array-int")
+	assert.NoError(t, err)
+	assert.Equal(t, []int{1, 1, 2, 3, 5, 8, 13}, arrayValue, "Array int metadata should match")
+	assert.True(t, img.HasField("test-array-int"))
 }
 
 func TestImage_GetFields(t *testing.T) {
